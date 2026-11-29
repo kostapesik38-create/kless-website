@@ -107,3 +107,31 @@ p, h1, h2, ul, dl, dd { margin: 0; padding: 0; }
 .legal { position: absolute; left: var(--pad); bottom: 14px; z-index: 4; display: flex; gap: 18px; font: 600 12px/1 "Barlow", sans-serif; letter-spacing: .04em; color: var(--muted); }
 .legal a { opacity: .75; transition: opacity .2s, color .2s; padding: 6px 0; }
 .legal a:hover, .legal a:focus-visible { opacity: 1; color: var(--paper); }
+
+/* ---- Anfrage-Formular (letzte Szene) ---- */
+.scene--contact { width: min(1120px, 100vw - 2 * var(--pad) - 36px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); column-gap: clamp(28px, 4vw, 64px); row-gap: 14px; align-items: start; }
+.scene--contact > :not(.kform) { grid-column: 1; }
+.scene--contact .kform { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+.kform { display: grid; gap: 10px; padding: 20px 22px 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(10, 18, 34, .62);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-size: 14px; }
+.kform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.kform legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+.kform .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kform .chip { position: relative; }
+.kform .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.kform .chip span { display: block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12.5px; line-height: 1.2; transition: background .2s, border-color .2s, color .2s; }
+.kform .chip:hover span { border-color: rgba(244, 247, 252, .4); }
+.kform .chip input:focus-visible + span { outline: 2px solid var(--blue-hi); outline-offset: 2px; }
+.kform .chip input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.kform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kform label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+.kform input[type=text], .kform textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(244, 247, 252, .07); color: var(--paper); font: 400 14px/1.3 "Barlow", sans-serif; }
+.kform textarea { resize: vertical; min-height: 54px; }
+.kform input[type=text]:focus, .kform textarea:focus { outline: 2px solid var(--blue-hi); outline-offset: 1px; background: rgba(244, 247, 252, .1); }
+.kform ::placeholder { color: rgba(244, 247, 252, .42); }
+.ferr { color: #ffb4b4; font-size: 13px; }
+.btn--send { width: 100%; border: 0; cursor: pointer; transform: none; border-radius: 10px; padding: 14px 18px; }
+.fhint { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+.fhint a { text-decoration: underline; }
+@media (max-height: 760px) { .scene--contact { row-gap: 8px; } .scene--contact .lead { font-size: 15px; } .kform { padding: 14px 18px 14px; gap: 8px; } .kform textarea { min-height: 44px; } }
+@media (max-width: 980px) { .scene--contact { grid-template-columns: 1fr; } .scene--contact .kform { grid-column: 1; grid-row: auto; } }

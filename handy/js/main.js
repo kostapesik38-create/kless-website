@@ -24,7 +24,7 @@ if (form) {
     if (!leistungen.length || !name) { err.hidden = false; return; }
     err.hidden = true;
     const zeilen = [
-      'Hallo Herr Kless, ich interessiere mich für: ' + leistungen.join(', ') + '.',
+      'Hallo, ich interessiere mich für: ' + leistungen.join(', ') + '.',
       d.get('ort') ? 'Ort: ' + d.get('ort') : '',
       d.get('termin') ? 'Wunschtermin: ' + d.get('termin') : '',
       d.get('text') ? 'Beschreibung: ' + d.get('text') : '',

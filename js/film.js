@@ -153,7 +153,7 @@ function ui(s, p) {
   hint.style.opacity = p > 0.02 ? 0 : 1;
 }
 const max = () => document.documentElement.scrollHeight - innerHeight;
-function go(i) { scrollTo({ top: (i + 0.02) / N * max(), behavior: reduced ? 'auto' : 'smooth' }); }
+function go(i) { scrollTo({ top: (i ? i + 0.2 : 0) / N * max(), behavior: reduced ? 'auto' : 'smooth' }); }
 document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); go(+a.dataset.go); }));
 $('#logo').addEventListener('click', (e) => { e.preventDefault(); go(0); });
 

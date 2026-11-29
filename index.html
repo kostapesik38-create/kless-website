@@ -88,12 +88,34 @@
       <p class="kicker">Unverbindlich anfragen</p>
       <h2 class="headline">Jetzt anfragen.</h2>
       <p class="script">Wir packen an!</p>
-      <p class="lead">Schreiben Sie uns einfach per WhatsApp oder Kleinanzeigen. Wir freuen uns auf Ihre Anfrage und erstellen Ihnen gerne ein passendes Angebot!</p>
+      <p class="lead">Schreiben Sie uns einfach per WhatsApp oder Kleinanzeigen – oder füllen Sie kurz das Formular aus: WhatsApp öffnet sich mit Ihrer fertigen Nachricht. Wir freuen uns auf Ihre Anfrage und erstellen Ihnen gerne ein passendes Angebot!</p>
       <dl class="contact">
         <dt>Telefon / WhatsApp</dt><dd>0160 3313379</dd>
         <dt>Standort</dt><dd>Allgäuer Straße 4, 87730 Bad Grönenbach / Zell</dd>
       </dl>
-      <div class="actions"><a class="btn" href="https://wa.me/491603313379" target="_blank" rel="noopener">Anfrage per WhatsApp senden</a></div>
+      <form class="kform" id="wa-form" novalidate>
+        <fieldset>
+          <legend>Was dürfen wir für Sie tun?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="leistung" value="Entrümpelung &amp; Haushaltsauflösung"><span>Entrümpelung &amp; Haushaltsauflösung</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Umzugshilfe &amp; Transport"><span>Umzugshilfe &amp; Transport</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Entsorgung &amp; Abtransport"><span>Entsorgung &amp; Abtransport</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Keller-, Dachboden- &amp; Garagenräumung"><span>Keller-, Dachboden- &amp; Garagenräumung</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Gartenräumung &amp; Grundstücksservice"><span>Gartenräumung &amp; Grundstücksservice</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Montage &amp; Möbelaufbau"><span>Montage &amp; Möbelaufbau</span></label>
+            <label class="chip"><input type="checkbox" name="leistung" value="Weitere Dienstleistung"><span>Weitere Dienstleistung</span></label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label>Ort<input type="text" name="ort" placeholder="z. B. Memmingen" autocomplete="address-level2"></label>
+          <label>Wunschtermin<input type="text" name="termin" placeholder="z. B. nächste Woche"></label>
+        </div>
+        <label>Kurze Beschreibung<textarea name="text" rows="2" placeholder="z. B. Keller ca. 20 m², Möbel und Kartons"></textarea></label>
+        <label>Ihr Name<input type="text" name="name" autocomplete="name" required></label>
+        <p class="ferr" id="form-error" hidden>Bitte wählen Sie eine Leistung und geben Sie Ihren Namen an.</p>
+        <button class="btn btn--send" type="submit">Anfrage per WhatsApp senden</button>
+        <p class="fhint">Mit dem Klick öffnet sich WhatsApp. Ihre Nachricht wird erst gesendet, wenn Sie dort auf „Senden“ tippen. Dabei gelten die Datenschutzregeln von WhatsApp, mehr in der <a href="handy/datenschutz.html">Datenschutzerklärung</a>.</p>
+      </form>
     </section>
 
     <nav class="legal" aria-label="Rechtliches">
@@ -105,5 +127,6 @@
 
   <div class="scroll" id="top" aria-hidden="true"></div>
   <script type="module" src="js/film.js"></script>
+  <script src="js/form.js" defer></script>
 </body>
 </html>
