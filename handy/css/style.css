@@ -256,3 +256,6 @@ h1 .line>span{display:inline-block}
 .section-intro{max-width:760px;color:var(--muted);margin:-6px 0 34px}
 .cta .script{color:#fff!important}
 @media (max-width:700px){.hero-kicker{font-size:10.5px;letter-spacing:.1em;align-items:flex-start}.hero-kicker::before{width:16px;margin-top:.65em}}
+
+/* Kopfzeile darf den Text nicht überlappen (breite Fenster) */
+@media (min-width:901px){.hero-text{box-sizing:border-box;padding-top:112px;padding-bottom:40px}.hero{min-height:720px}}
