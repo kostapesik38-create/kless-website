@@ -4,10 +4,10 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/fonts/*
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/img/*
+/assets/img/*
   Cache-Control: public, max-age=604800
 
 /css/*

@@ -8,15 +8,12 @@
   const again = { toggleActions: 'restart reset restart reset' };
   const prepDraw = els => els.forEach(el => { const l = el.getTotalLength(); el.style.strokeDasharray = l; el.style.strokeDashoffset = l; });
 
-  // 1. Logo zeichnet sich (Bagger, Container, Haus, Baum)
-  const lines = $$('.site-header .logo-svg #art *, .site-header .logo-svg path[stroke="#9BE22D"], .site-header .logo-svg path[stroke="#5a7d1e"]').filter(el => el.getTotalLength);
-  prepDraw(lines);
+  // 1. Logo erscheint, Menü fällt ein
   const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  intro.to(lines, { strokeDashoffset: 0, duration: 1.4, stagger: 0.03, ease: 'power2.inOut' })
-       .from('.site-header .logo-svg circle, .site-header .logo-svg path[fill="#9BE22D"]', { opacity: 0, duration: .5 }, '-=0.6')
-       .from('.nav > *', { y: -16, opacity: 0, stagger: .07, duration: .5 }, 0.2);
+  intro.from('.site-header .logo-img', { opacity: 0, y: -12, scale: .94, duration: .9 }, 0.1)
+       .from('.nav > *, .menu-btn', { y: -16, opacity: 0, stagger: .07, duration: .5 }, 0.2);
 
-  // 2. Startseite: Foto + grüne Linie wischen von oben nach unten, Parallax beim Scrollen
+  // 2. Startseite: Foto + blaue Linie wischen von oben nach unten, Parallax beim Scrollen
   if ($('.hero-media')) {
     intro.from('.hero-media', { clipPath: 'polygon(18% 0%,100% 0%,100% 0%,18% 0%)', duration: 1.3, ease: 'power3.inOut' }, 0);
     gsap.fromTo('.hero-photo', { backgroundPosition: '62% 35%' }, { backgroundPosition: '62% 75%', ease: 'none',
@@ -32,7 +29,7 @@
 
   // 3. Überschrift fährt zeilenweise hoch, dann Text und Knöpfe
   intro.from('h1 .line > span', { yPercent: 110, duration: .9, stagger: .12 }, 0.35)
-       .from('.crumbs, .page-hero .kicker', { opacity: 0, y: 10, duration: .5 }, 0.4)
+       .from('.crumbs, .page-hero .kicker, .hero-kicker', { opacity: 0, y: 10, duration: .5 }, 0.3)
        .from('.hero .lead, .page-hero .lead', { opacity: 0, y: 20, duration: .7 }, '-=0.5')
        .from('.hero-actions .btn', { opacity: 0, y: 20, stagger: .1, duration: .6 }, '-=0.45');
 
@@ -63,7 +60,7 @@
     clipPath: 'inset(-10% 0% -10% 0)', duration: 2, ease: 'power1.inOut',
     scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 5%', ...again } }));
 
-  // 7. Grüner Streifen unten: Knopf springt rein
+  // 7. Blauer Streifen unten: Knopf springt rein
   if ($('.cta')) gsap.from('.cta .btn', { scale: .85, opacity: 0, duration: .6, ease: 'back.out(2)', delay: .4,
     scrollTrigger: { trigger: '.cta', start: 'top 90%', ...again } });
 })();
