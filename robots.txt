@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kless-allroundservice.com/sitemap.xml
