@@ -12,8 +12,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kleß Allround Service","description":"Entrümpelung, Haushaltsauflösung, Umzugshilfe, Entsorgung und Gartenräumung in Bad Grönenbach und im Allgäu.","url":"https://kless-allroundservice.com/","telephone":"+49 160 3313379","email":"Levikless@web.de","image":"https://kless-allroundservice.com/assets/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"Allgäuer Straße 4","postalCode":"87730","addressLocality":"Bad Grönenbach","addressCountry":"DE"},"areaServed":{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":47.9993,"longitude":10.2917},"geoRadius":"100000"}}</script>
   <link rel="icon" href="assets/img/logo.png" type="image/png">
-  <script>/* Eine Adresse, zwei Fassungen: Telefone, kleine Fenster und Geräte ohne WebGL 2 gehen zur 2D-Version in /handy/. ?ansicht=foto bzw. ?ansicht=einfach wählt von Hand und wird gemerkt. */
-  (function(){try{var m=location.search.match(/ansicht=(foto|einfach)/);if(m)localStorage.setItem('ansicht',m[1]);var pr=localStorage.getItem('ansicht');
+  <script>/* Eine Adresse, zwei Fassungen: Telefone, kleine Fenster und Geräte ohne WebGL 2 gehen zur 2D-Version in /handy/. ?ansicht=foto zeigt die PC-Version nur für diesen Aufruf, ?ansicht=einfach bleibt gemerkt. */
+  (function(){try{var m=location.search.match(/ansicht=(foto|einfach)/);var pr=m?m[1]:null;if(pr==='einfach')localStorage.setItem('ansicht','einfach');else if(!pr&&localStorage.getItem('ansicht')==='einfach')pr='einfach';
   var small=matchMedia('(max-width:899px)').matches||(matchMedia('(pointer:coarse)').matches&&matchMedia('(max-width:1100px)').matches);
   var gl2=!!document.createElement('canvas').getContext('webgl2');
   if(pr==='einfach'||(pr!=='foto'&&small)||!gl2)location.replace('handy/');}catch(e){}})();</script>
